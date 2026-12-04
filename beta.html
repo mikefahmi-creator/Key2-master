@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Key2 Beta Testing</title>
+<meta name="description" content="Join the Key2 beta: Weight and Vitality Management System designed around the AMAR principle. Android and iOS.">
+<meta property="og:title" content="Join Key2 Beta Testing"><meta property="og:description" content="Android and iOS beta. Early access, test, share feedback, shape the final release.">
+<meta property="og:image" content="https://key2app.com/key2-beta-poster-2.jpg?v=K2-0333P-15-mstr"><link rel="icon" href="/key2-app-icon-192.png?v=K2-0745P-23-mstr-icon"><meta name="theme-color" content="#1769c2">
+<style>html,body{margin:0;min-height:100%}body{background:linear-gradient(#34a0fd,#3bb2fd);display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh;font-family:system-ui,-apple-system,sans-serif}
+.k2poster{position:relative;width:100%;max-width:640px;line-height:0}.k2poster img{width:100%;height:auto;display:block}
+.k2btn{position:absolute;display:block;border-radius:22px;border:0;padding:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}.k2btn::before{content:"";position:absolute;inset:-2px -1px}.k2btn:focus-visible{outline:3px solid #fff;outline-offset:2px}.k2btn:active{background:rgba(255,255,255,.14)}
+.k2sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.k2vid{position:fixed;inset:0;z-index:10;background:rgba(5,15,35,.92);display:flex;align-items:center;justify-content:center;padding:16px}.k2vid[hidden]{display:none}
+.k2vid video{max-width:100%;max-height:100%;width:auto;height:calc(100dvh - 32px);aspect-ratio:9/16;border-radius:14px;background:#000}
+.k2vidx{position:fixed;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#0b2350;font-size:26px;line-height:44px;cursor:pointer}</style></head>
+<body><!-- K2-0333P-15-mstr: key2app.com/beta poster. Android Beta opens the Android apply page (/beta/android); iOS Beta opens TestFlight; Demo Video plays the Key2 promo video here. -->
+<div class="k2poster"><img src="/key2-beta-poster-2.jpg?v=K2-0333P-15-mstr" alt="Key2 Weight and Vitality Management System, designed around the AMAR principle: Awareness, Mindfulness, Action, Results. Join Key2 Beta Testing.">
+<a class="k2btn" href="/beta/android" style="left:10.8%;top:69.5%;width:38.7%;height:9.1%"><span class="k2sr">Android Beta: apply to test Key2 on Android</span></a>
+<a class="k2btn" href="https://testflight.apple.com/join/yW1t5QZB" rel="noopener" style="left:50.9%;top:69.5%;width:38.4%;height:9.1%"><span class="k2sr">iOS Beta: join on TestFlight</span></a>
+<a class="k2btn" id="k2Demo" href="/key2-demo-video.mp4?v=K2-0333P-15-mstr" style="left:17.2%;top:79.5%;width:65.2%;height:6.3%"><span class="k2sr">Play the Key2 demo video</span></a>
+</div>
+<div class="k2vid" id="k2Vid" hidden role="dialog" aria-modal="true" aria-label="Key2 demo video"><button class="k2vidx" id="k2VidX" type="button" aria-label="Close video">×</button><video id="k2VidV" controls playsinline preload="none" poster="/key2-demo-video-poster.jpg?v=K2-0333P-15-mstr"><source src="/key2-demo-video.mp4?v=K2-0333P-15-mstr" type="video/mp4"></video></div>
+<script>(function(){"use strict";var o=document.getElementById("k2Vid"),v=document.getElementById("k2VidV");
+document.getElementById("k2Demo").addEventListener("click",function(e){e.preventDefault();o.hidden=false;try{var p=v.play();if(p&&p.catch)p.catch(function(){})}catch(_e){}});
+function close(){try{v.pause()}catch(_e){}o.hidden=true}
+document.getElementById("k2VidX").addEventListener("click",close);o.addEventListener("click",function(e){if(e.target===o)close()});document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!o.hidden)close()});})();</script>
+</body></html>

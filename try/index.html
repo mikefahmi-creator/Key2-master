@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Introducing Key2</title><meta name="description" content="Key2 — a Weight and Vitality Management System designed around the AMAR principle. Try Key2 free, no credit card required.">
+<style>html,body{margin:0;min-height:100%}body{background:#06123a;display:flex;justify-content:center;align-items:center;min-height:100vh;min-height:100dvh;font-family:system-ui,-apple-system,sans-serif}.k2poster{position:relative;width:100%;max-width:600px;line-height:0}.k2poster img{width:100%;height:auto;display:block}.k2go{position:absolute;border:0;padding:0;margin:0;background:transparent;border-radius:999px;cursor:pointer;-webkit-tap-highlight-color:transparent}.k2go::before{content:"";position:absolute;inset:-4px -4px}.k2go:focus-visible{outline:3px solid #fff;outline-offset:2px}.k2go:active{background:rgba(255,255,255,.12)}</style></head>
+<body><div class="k2poster"><img id="k2PosterImg" alt="Key2 — Weight and Vitality Management System, designed around the AMAR principle: Awareness, Mindfulness, Action, Results. Try Key2 free, no credit card required."><button class="k2go" id="k2Go" type="button" aria-label="Try Key2 free — start your Test Drive"></button><button class="k2go" id="k2Demo" type="button" aria-label="Watch the Key2 demo video"></button></div>
+<script>(function(){"use strict";
+/* K2-0138A-11-mstr: both posters replaced with his new versions (1 = night, 2 = day/hiker); Try Key2 Free and Demo Video tap areas moved to match the new buttons. Nothing else changed. */
+/* K2-0841P-10-mstr: two new posters (1 = night, 2 = day/hiker), each with "Try Key2 Free" (starts the Test Drive, /?try=1) and "Demo Video" (/demo). Still alternates each visit on a device (first visit picks one at random). */
+var P={1:{src:"/key2-try-1.jpg?v=K2-0138A-11-mstr",bg:"linear-gradient(#05327a 50%,#3bc5fd 50%)",go:{l:21.4,t:71.8,w:57.0,h:8.7},demo:{l:21.4,t:82.5,w:57.0,h:8.8}},2:{src:"/key2-try-2.jpg?v=K2-0138A-11-mstr",bg:"linear-gradient(#2065b3 50%,#c0f4fc 50%)",go:{l:19.6,t:76.5,w:60.5,h:7.5},demo:{l:19.6,t:85.7,w:60.5,h:7.1}}};
+var KEY="k2TryPosterLast",n=0;try{var last=Number(localStorage.getItem(KEY));n=last===1?2:last===2?1:(Math.random()<.5?1:2);localStorage.setItem(KEY,String(n))}catch(_e){n=Math.random()<.5?1:2}
+var p=P[n],img=document.getElementById("k2PosterImg");img.src=p.src;document.body.style.background=p.bg;
+function place(el,r){el.style.left=r.l+"%";el.style.top=r.t+"%";el.style.width=r.w+"%";el.style.height=r.h+"%"}
+var go=document.getElementById("k2Go"),demo=document.getElementById("k2Demo");place(go,p.go);place(demo,p.demo);
+go.addEventListener("click",function(){location.href="/?try=1"});
+demo.addEventListener("click",function(){location.href="/demo"});
+})();</script></body></html>

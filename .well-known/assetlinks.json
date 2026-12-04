@@ -1,0 +1,16 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.key2app.key2",
+      "sha256_cert_fingerprints": [
+        "58:16:23:E5:D1:89:05:2B:EC:79:02:AB:A8:3B:17:C0:23:DA:B2:71:E9:75:6D:BB:C5:4F:FF:0A:A9:2C:B7:D7",
+        "40:21:97:21:F4:09:F4:3A:D8:53:5E:61:4A:80:78:D6:BE:DF:CA:3C:33:E8:61:EC:8C:53:EC:31:F9:B2:4D:50",
+        "7F:19:16:38:6E:2A:6C:AD:2E:C4:23:03:63:57:30:8A:2A:3C:37:5E:8D:25:12:4E:8C:1D:93:77:28:88:63:5D"
+      ]
+    }
+  }
+]

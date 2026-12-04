@@ -1,0 +1,11 @@
+# Key2 master (the app site) - Cloudflare Worker "cool-sea-c8a7" with its static files.
+# Pushing to main deploys it once the Worker is linked to this repository (Settings > Builds).
+# No routes are listed, so the site's existing domains in the dashboard are left as they are.
+name = "cool-sea-c8a7"
+main = "_worker.js"
+compatibility_date = "2026-08-04"
+keep_vars = true
+
+[assets]
+directory = "."
+binding = "ASSETS"

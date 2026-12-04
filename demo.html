@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- K2-0950P-10-mstr: Demo Video (opened from both /try posters) now plays the hub reel instead of the old demo video. Nothing else changed. -->
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Key2 Demo</title>
+<meta name="description" content="See Key2, the Weight and Vitality Management System, in action.">
+<meta property="og:type" content="video.other">
+<meta property="og:title" content="Key2 Demo">
+<meta property="og:description" content="See Key2, the Weight and Vitality Management System, in action.">
+<meta property="og:url" content="https://key2app.com/demo">
+<meta property="og:image" content="https://key2app.com/demo/key2-hub-reel-poster.jpg">
+<meta property="og:video" content="https://key2app.com/demo/key2-hub-reel.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1080">
+<meta property="og:video:height" content="1920">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/key2-app-icon-192.png?v=K2-1005A-22-mstr-icon">
+<meta name="theme-color" content="#1769c2">
+<style>
+:root{--ink:#172033;--muted:#5b6a82;--blue:#1769c2;--bg:#f3f6fb;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;background:#eef3fa;color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+/* the reel fills the screen when the page opens */
+.player{width:min(100vw,calc(100svh*9/16));height:min(100svh,calc(100vw*16/9));margin:0 auto;background:#eef3fa}
+.player video{display:block;width:100%;height:100%;object-fit:contain;background:#eef3fa}
+.wrap{background:var(--bg);padding:16px 16px 32px}
+.links{display:grid;gap:10px;max-width:460px;margin:0 auto}
+.btn{display:block;text-align:center;text-decoration:none;font-weight:700;border-radius:14px;padding:13px 16px;font-size:16px}
+.btn.primary{background:var(--blue);color:#fff}
+.btn.secondary{background:var(--card);color:var(--blue);border:1.5px solid #bcd3f2}
+.small{display:block;text-align:center;margin-top:14px;color:var(--muted);font-size:14px}
+.small a{color:var(--blue)}
+</style>
+</head>
+<body>
+<div class="player">
+    <video id="demo" controls playsinline preload="metadata" poster="/demo/key2-hub-reel-poster.jpg">
+      <source src="/demo/key2-hub-reel.mp4" type="video/mp4">
+    </video>
+  </div>
+<main class="wrap">
+  <div class="links">
+    <a class="btn primary" href="/try">Take Key2 for a Test Drive</a>
+    <a class="btn secondary" href="/beta">Join the Android beta</a>
+  </div>
+  <span class="small"><a href="/demo/key2-hub-reel.mp4">Open the video by itself</a></span>
+</main>
+</body></html>

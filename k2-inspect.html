@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Key2 Storage Check</title>
+<style>
+:root{--bg:#eef4fc;--card:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--blue:#2f5bea;--ok:#15803d;--warn:#b45309;--bad:#b91c1c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;padding:16px}
+main{max-width:640px;margin:0 auto}
+h1{font-size:22px;margin:4px 0 2px}
+h2{font-size:16px;margin:0 0 8px}
+.sub{color:var(--mut);margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line);font-size:14px;word-break:break-all}
+.row:first-of-type{border-top:0}
+.row b{font-weight:700}
+.mut{color:var(--mut)}
+.ok{color:var(--ok)} .warn{color:var(--warn)} .bad{color:var(--bad)}
+button{width:100%;border:0;border-radius:12px;padding:12px;background:var(--blue);color:#fff;font:800 15px system-ui,sans-serif;margin-top:8px}
+button.sec{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.verdict{font-weight:700}
+.found{border:1px solid #bfdbfe;background:#f8fbff;border-radius:12px;padding:10px 12px;margin-top:8px}
+code{font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Key2 storage check</h1>
+<div class="sub">Read-only. This page only looks at what Key2 has saved on this device. It never changes or deletes anything.</div>
+<div class="card"><h2>Result</h2><div id="verdict" class="verdict">Checking…</div><div id="found"></div></div>
+<div class="card"><h2>Saved items (localStorage)</h2><div id="ls" class="mut">Checking…</div></div>
+<div class="card"><h2>Databases (IndexedDB)</h2><div id="idb" class="mut">Checking…</div></div>
+<div class="card"><h2>This device</h2><div id="dev" class="mut">Checking…</div></div>
+<div class="card"><button id="full" class="sec" type="button">Download full report</button><div class="mut" style="font-size:13px;margin-top:6px">Sign-in tokens are left out of the report.</div></div>
+</main>
+<script>
+(function(){"use strict";
+/* READ-ONLY: no localStorage/sessionStorage writes, no IndexedDB writes. Databases are only opened if they already exist;
+   if a browser would create one, the open is aborted during upgrade so nothing is created. */
+var $=function(id){return document.getElementById(id)};
+var KNOWN_DBS=["key2-switch","key2RecoveryVaultV1","key2ScheduledRecoveryV1","key2PhotoArchiveV1","key2CompassSavedPhotosDB","key2RestaurantMenusV1","key2LeftoverRefV1","key2RecoveryV1"];
+/* items the app never re-creates on its own after a wipe: finding one means storage was not fully cleared */
+var OLD_MARKERS={"k2HouseholdConnectionV1":"Key2Circle connection","k2CircleMineV1":"your own Key2Circle","k2CircleSupportedV1":"Circles you support","key2BackupSettingsV1":"backup settings","key2OwnStateV1":"your Key2 set aside while supporting","key2OwnInIdbV1":"marker: your Key2 set aside in a database","k2CircleSeenRevisionV1":"Circle sync position","k2CircleModeV1":"Circle support mode"};
+var SECRET=/token|refresh|session|secret|credential|password/i;
+var report={checkedAt:new Date().toISOString(),origin:location.origin,userAgent:navigator.userAgent,localStorage:{},sessionStorage:{},databases:{},device:{}},candidates=[],photoRows=null;
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pl(n,w){return n+" "+w+(n===1?"":"s")}
+function kb(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(2)+" MB"}
+function when(t){var d=new Date(t);return isFinite(d)?d.toLocaleString():"—"}
+function redact(k,v){if(typeof v!=="string")return v;if(SECRET.test(k))return"[left out: "+v.length+" characters]";try{var o=JSON.parse(v);if(o&&typeof o==="object"&&o.credential&&o.credential.token){o=JSON.parse(v);o.credential.token="[left out]";return JSON.stringify(o)}}catch(_e){}return v}
+function asState(v){try{var o=typeof v==="string"?JSON.parse(v.replace(/^\{"__k2SupportView":1,/,"{")):v;if(o&&typeof o==="object"){if(o.profile&&typeof o.profile==="object")return o;if(o.state&&o.state.profile)return o.state;if(o.value&&o.value.profile)return o.value;if(o.localStorage&&typeof o.localStorage.key2State==="string")return asState(o.localStorage.key2State)}}catch(_e){}return null}
+function summarize(st){var n=function(a){return Array.isArray(a)?a.length:0},last=0;(Array.isArray(st.meals)?st.meals:[]).forEach(function(m){var t=Date.parse(m&&(m.date||m.loggedAt||m.createdAt)||"");if(t>last)last=t});return{name:String(st.profile.name||"(no name)"),email:String(st.profile.email||""),meals:n(st.meals),weights:n(st.weightHistory),exercises:n(st.exercises),lastMeal:last||null}}
+function addCandidate(where,v,note){var st=asState(v);if(!st)return;var raw=typeof v==="string"&&v.indexOf('{"__k2SupportView":1,')!==0?v:JSON.stringify(st);candidates.push({where:where,note:note||"",sum:summarize(st),raw:raw})}
+function readStorage(store,out){var rows=[];try{for(var i=0;i<store.length;i++){var k=store.key(i),v=store.getItem(k)||"";rows.push([k,v]);out[k]=redact(k,v)}}catch(e){out.__error=String(e)}rows.sort(function(a,b){return b[1].length-a[1].length});return rows}
+function blobToData(b){return new Promise(function(res){try{var r=new FileReader();r.onload=function(){res(r.result)};r.onerror=function(){res("[unreadable blob]")};r.readAsDataURL(b)}catch(_e){res("[unreadable blob]")}})}
+async function plain(v,depth){depth=depth||0;if(depth>6)return"[deep]";if(v instanceof Blob)return{__blob:v.type,data:await blobToData(v)};if(v instanceof ArrayBuffer)return{__bytes:v.byteLength};if(Array.isArray(v)){var a=[];for(var i=0;i<v.length;i++)a.push(await plain(v[i],depth+1));return a}if(v&&typeof v==="object"){var o={};for(var k in v)o[k]=await plain(v[k],depth+1);return o}return v}
+function openExisting(name){return new Promise(function(res){var created=false,req;try{req=indexedDB.open(name)}catch(e){res(null);return}
+  req.onupgradeneeded=function(){created=true;try{req.transaction.abort()}catch(_e){}};
+  req.onsuccess=function(){var db=req.result;if(created){try{db.close()}catch(_e){}res(null)}else res(db)};
+  req.onerror=function(ev){try{ev.preventDefault()}catch(_e){}res(null)};req.onblocked=function(){res(null)}})}
+function readStore(db,name){return new Promise(function(res){var out=[];try{var tx=db.transaction(name,"readonly"),cur=tx.objectStore(name).openCursor();cur.onsuccess=function(){var c=cur.result;if(c){out.push({key:c.key,value:c.value});c.continue()}else res(out)};cur.onerror=function(){res(out)}}catch(e){res(out)}})}
+function approx(v){try{return JSON.stringify(v).length}catch(_e){return 0}}
+async function run(){
+  var lsRows=readStorage(localStorage,report.localStorage);readStorage(sessionStorage,report.sessionStorage);
+  var markers=[];lsRows.forEach(function(r){if(OLD_MARKERS[r[0]])markers.push(r[0]);addCandidate("Saved item "+r[0],r[1],r[0]==="key2CircleViewStateV1"||r[1].indexOf('{"__k2SupportView":1,')===0?"Key2Circle view of someone you support":"")});
+  $("ls").innerHTML=lsRows.length?lsRows.map(function(r){return'<div class="row"><span>'+esc(r[0])+(OLD_MARKERS[r[0]]?' <span class="warn">(from before)</span>':'')+'</span><b>'+kb(r[1].length*2)+'</b></div>'}).join(""):'<span class="bad">Nothing saved.</span>';
+  var names=KNOWN_DBS.slice(),listed=false;try{if(indexedDB.databases){var dbs=await indexedDB.databases();listed=true;dbs.forEach(function(d){if(d&&d.name&&names.indexOf(d.name)<0)names.push(d.name)});names=names.filter(function(n){return dbs.some(function(d){return d.name===n})})}}catch(_e){}
+  var html=[],dbCount=0,dbRecords=0;
+  for(var i=0;i<names.length;i++){var db=await openExisting(names[i]);if(!db)continue;dbCount++;var info={stores:{}},parts=[];
+    for(var j=0;j<db.objectStoreNames.length;j++){var sn=db.objectStoreNames[j],rows=await readStore(db,sn);dbRecords+=rows.length;
+      var size=rows.reduce(function(a,r){return a+approx(r.value)},0);parts.push(esc(sn)+": "+rows.length+" item"+(rows.length===1?"":"s")+(size?" · ~"+kb(size):""));
+      rows.forEach(function(r){addCandidate("Database "+names[i]+" › "+sn+" › "+String(r.key),r.value)});
+      if(names[i]==="key2PhotoArchiveV1"&&sn==="mealPhotos")photoRows=rows.map(function(r){return r.value});
+      info.stores[sn]=[];for(var k=0;k<rows.length;k++)info.stores[sn].push({key:String(rows[k].key),value:await plain(rows[k].value)})}
+    try{db.close()}catch(_e){}report.databases[names[i]]=info;html.push('<div class="row"><span>'+esc(names[i])+'<br><span class="mut">'+(parts.join("<br>")||"empty")+'</span></span></div>')}
+  $("idb").innerHTML=html.length?html.join(""):'<span class="bad">No Key2 databases on this device.</span>'+(listed?"":' <span class="mut">(this browser can’t list databases; known Key2 names were checked)</span>');
+  var est={},persisted=null;try{est=await navigator.storage.estimate()}catch(_e){}try{persisted=await navigator.storage.persisted()}catch(_e){}
+  report.device={usage:est.usage||0,quota:est.quota||0,persisted:persisted,standalone:matchMedia("(display-mode: standalone)").matches};
+  $("dev").innerHTML='<div class="row"><span>Storage used by key2app.com</span><b>'+kb(est.usage||0)+'</b></div><div class="row"><span>Space available to it</span><b>'+kb(est.quota||0)+'</b></div><div class="row"><span>Protected from automatic clearing</span><b class="'+(persisted?"ok":"warn")+'">'+(persisted?"Yes":"No")+'</b></div>';
+  // verdict
+  var v=$("verdict");
+  if(candidates.length)v.innerHTML='<span class="ok">Key2 data was found on this device.</span> Download it below before doing anything else in Key2.';
+  else if(markers.length||dbRecords)v.innerHTML='<span class="warn">No Key2 profile is on this device, but some older Key2 items are still here ('+esc(markers.map(function(m){return OLD_MARKERS[m]}).concat(dbRecords?["database items"]:[]).join(", "))+').</span> So this device’s storage was <b>not</b> fully cleared from outside — the profile itself was removed.';
+  else v.innerHTML='<span class="bad">Nothing from before is left on this device.</span> Key2’s storage here was fully cleared — that happens from outside the app (browser or phone), not from a Key2 update. Restore from your backup file or your Key2Circle.';
+  $("found").innerHTML=candidates.map(function(c,i){var s=c.sum;return'<div class="found"><b>'+esc(s.name)+'</b>'+(s.email?' <span class="mut">'+esc(s.email)+'</span>':'')+(c.note?'<div class="warn" style="font-size:13px">'+esc(c.note)+'</div>':'')+'<div>'+pl(s.meals,'meal')+' · '+pl(s.weights,'weigh-in')+' · '+pl(s.exercises,'exercise')+'</div><div class="mut" style="font-size:13px">Latest meal: '+(s.lastMeal?esc(when(s.lastMeal)):"—")+'<br>Found in: '+esc(c.where)+'</div><button type="button" data-i="'+i+'">Download as Key2 backup file</button></div>'}).join("");
+  Array.prototype.forEach.call(document.querySelectorAll("#found button"),function(b){b.onclick=function(){var c=candidates[+b.dataset.i];save({format:"Key2DataBackupV1",createdAt:new Date().toISOString(),build:"k2-inspect",localStorage:{key2State:c.raw},photos:photoRows||[],compassPhotos:null},"Key2-Recovered-"+stamp()+".json")}});
+  report.found=candidates.map(function(c){return{where:c.where,note:c.note,summary:c.sum}});
+}
+function stamp(){var d=new Date(),p=function(n){return String(n).padStart(2,"0")};return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())}
+function save(obj,name){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)],{type:"application/json"}));a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500)}
+$("full").onclick=function(){save(report,"Key2-Storage-Report-"+stamp()+".json")};
+run().catch(function(e){$("verdict").textContent="The check couldn’t finish: "+(e&&e.message||e)});
+})();
+</script>
+</body>
+</html>

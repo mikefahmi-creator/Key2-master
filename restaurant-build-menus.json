@@ -1,0 +1,53 @@
+{
+  "version": "2026-09-18",
+  "menus": [
+    {
+      "restaurant": "Chipotle",
+      "aliases": ["Chipotle Mexican Grill"],
+      "source": {
+        "label": "Chipotle official nutrition guide",
+        "url": "https://www.chipotle.com/content/dam/chipotle/menu/nutrition/US-Nutrition-Facts-Paper-Menu-3-2025.pdf",
+        "note": "Standard U.S. component nutrition; portions can vary by restaurant and serving."
+      },
+      "formats": [
+        {"id":"bowl","label":"Bowl","fixed":[]},
+        {"id":"burrito","label":"Burrito","fixed":[{"item":"flour-burrito-tortilla","factor":1}]},
+        {"id":"salad","label":"Salad","fixed":[{"item":"supergreens","factor":1}]},
+        {"id":"soft-tacos","label":"3 Soft Tacos","fixed":[{"item":"flour-taco-tortilla","factor":3}]},
+        {"id":"crispy-tacos","label":"3 Crispy Tacos","fixed":[{"item":"crispy-corn-tortilla","factor":3}]}
+      ],
+      "groups": [
+        {"id":"rice","label":"Rice","mode":"single","items":["white-rice","brown-rice"]},
+        {"id":"beans","label":"Beans","mode":"single","items":["black-beans","pinto-beans"]},
+        {"id":"protein","label":"Protein","mode":"single","items":["chicken","steak","barbacoa","carnitas","sofritas"]},
+        {"id":"toppings","label":"Toppings & extras","mode":"multi","items":["fajita-veggies","fresh-tomato-salsa","corn-salsa","green-salsa","red-salsa","cheese","sour-cream","guacamole","queso-blanco","romaine","vinaigrette"]}
+      ],
+      "items": {
+        "flour-burrito-tortilla":{"name":"Flour Tortilla (burrito)","portion":"1 tortilla","calories":320,"fat":9,"satFat":0.5,"cholesterol":0,"sodium":600,"carbs":50,"fiber":3,"sugar":0,"protein":8},
+        "flour-taco-tortilla":{"name":"Soft Flour Tortilla","portion":"1 taco tortilla","calories":80,"fat":2.5,"satFat":0,"cholesterol":0,"sodium":160,"carbs":13,"fiber":0.5,"sugar":0,"protein":2},
+        "crispy-corn-tortilla":{"name":"Crispy Corn Tortilla","portion":"1 taco shell","calories":70,"fat":3,"satFat":0,"cholesterol":0,"sodium":0,"carbs":10,"fiber":1,"sugar":0,"protein":1},
+        "white-rice":{"name":"Cilantro-Lime White Rice","portion":"4 oz","calories":210,"fat":4,"satFat":1,"cholesterol":0,"sodium":350,"carbs":40,"fiber":1,"sugar":0,"protein":4},
+        "brown-rice":{"name":"Cilantro-Lime Brown Rice","portion":"4 oz","calories":210,"fat":6,"satFat":0,"cholesterol":0,"sodium":190,"carbs":36,"fiber":2,"sugar":0,"protein":4},
+        "black-beans":{"name":"Black Beans","portion":"4 oz","calories":130,"fat":1.5,"satFat":0,"cholesterol":0,"sodium":210,"carbs":22,"fiber":7,"sugar":2,"protein":8},
+        "pinto-beans":{"name":"Pinto Beans","portion":"4 oz","calories":130,"fat":1.5,"satFat":0,"cholesterol":0,"sodium":210,"carbs":21,"fiber":8,"sugar":1,"protein":8},
+        "fajita-veggies":{"name":"Fajita Vegetables","portion":"2 oz","calories":20,"fat":0,"satFat":0,"cholesterol":0,"sodium":150,"carbs":5,"fiber":1,"sugar":2,"protein":1},
+        "barbacoa":{"name":"Barbacoa","portion":"4 oz","calories":170,"fat":7,"satFat":2.5,"cholesterol":65,"sodium":530,"carbs":2,"fiber":1,"sugar":0,"protein":24},
+        "chicken":{"name":"Chicken","portion":"4 oz","calories":180,"fat":7,"satFat":3,"cholesterol":125,"sodium":310,"carbs":0,"fiber":0,"sugar":0,"protein":32},
+        "carnitas":{"name":"Carnitas","portion":"4 oz","calories":210,"fat":12,"satFat":7,"cholesterol":65,"sodium":450,"carbs":0,"fiber":0,"sugar":0,"protein":23},
+        "steak":{"name":"Steak","portion":"4 oz","calories":150,"fat":6,"satFat":2.5,"cholesterol":80,"sodium":330,"carbs":1,"fiber":1,"sugar":0,"protein":21},
+        "sofritas":{"name":"Sofritas","portion":"4 oz","calories":150,"fat":10,"satFat":1.5,"cholesterol":0,"sodium":560,"carbs":9,"fiber":3,"sugar":5,"protein":8},
+        "fresh-tomato-salsa":{"name":"Fresh Tomato Salsa","portion":"4 oz","calories":25,"fat":0,"satFat":0,"cholesterol":0,"sodium":550,"carbs":4,"fiber":1,"sugar":1,"protein":0},
+        "corn-salsa":{"name":"Roasted Chili-Corn Salsa","portion":"4 oz","calories":80,"fat":1.5,"satFat":0,"cholesterol":0,"sodium":330,"carbs":16,"fiber":3,"sugar":4,"protein":3},
+        "green-salsa":{"name":"Tomatillo-Green Chili Salsa","portion":"2 fl oz","calories":15,"fat":0,"satFat":0,"cholesterol":0,"sodium":260,"carbs":4,"fiber":0,"sugar":2,"protein":0},
+        "red-salsa":{"name":"Tomatillo-Red Chili Salsa","portion":"2 fl oz","calories":30,"fat":0,"satFat":0,"cholesterol":0,"sodium":500,"carbs":4,"fiber":1,"sugar":0,"protein":0},
+        "cheese":{"name":"Cheese","portion":"1 oz","calories":110,"fat":8,"satFat":5,"cholesterol":30,"sodium":190,"carbs":1,"fiber":0,"sugar":0,"protein":6},
+        "sour-cream":{"name":"Sour Cream","portion":"2 oz","calories":110,"fat":9,"satFat":7,"cholesterol":40,"sodium":30,"carbs":2,"fiber":0,"sugar":2,"protein":2},
+        "guacamole":{"name":"Guacamole","portion":"4 oz","calories":230,"fat":22,"satFat":3.5,"cholesterol":0,"sodium":370,"carbs":8,"fiber":6,"sugar":1,"protein":2},
+        "queso-blanco":{"name":"Queso Blanco","portion":"2 oz","calories":120,"fat":9,"satFat":6,"cholesterol":30,"sodium":250,"carbs":4,"fiber":0,"sugar":1,"protein":5},
+        "supergreens":{"name":"Supergreens Salad Mix","portion":"3 oz","calories":15,"fat":0,"satFat":0,"cholesterol":0,"sodium":15,"carbs":3,"fiber":2,"sugar":1,"protein":1},
+        "romaine":{"name":"Romaine Lettuce","portion":"1 oz","calories":5,"fat":0,"satFat":0,"cholesterol":0,"sodium":0,"carbs":1,"fiber":1,"sugar":0,"protein":0},
+        "vinaigrette":{"name":"Chipotle-Honey Vinaigrette","portion":"2 fl oz","calories":220,"fat":16,"satFat":2.5,"cholesterol":0,"sodium":850,"carbs":18,"fiber":1,"sugar":12,"protein":1}
+      }
+    }
+  ]
+}
