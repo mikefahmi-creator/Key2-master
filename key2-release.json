@@ -1,6 +1,6 @@
 {
-  "build": "K2-0816P-04-mstr",
-  "sequence": 202612042016,
+  "build": "K2-0922P-04-mstr",
+  "sequence": 202612042122,
   "required": true,
   "mandatory": true,
   "updateType": "required"
