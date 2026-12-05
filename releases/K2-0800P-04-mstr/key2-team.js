@@ -35,11 +35,11 @@ var css=''
 +'#k2TeamMenu .k2tm-dot{position:absolute;top:0;left:2px;width:10px;height:10px;border-radius:50%;background:#e32636;box-shadow:0 0 0 2px #fff;display:none}'
 +'#k2TeamMenu .k2tm-item.k2tm-alert .k2tm-dot{display:block}'
 +'#k2TeamMenu .k2tm-h2o .k2tm-mid{font-size:.72em;position:relative;top:.22em}'
-/* K2-1720P-03-mstr (owner, Nov 26 2026): Key2 Pal is back. The CSS that parked the chat (thread, typing bar, chat manager hidden; header replaced by "Amar") is removed. */
-/* K2-1720P-03-mstr (owner, Nov 26 2026): on the Key2 Pal screen the AMAR Twilight banner is replaced by three buttons - Amar, Aqua Girl, K2 -
-   evenly spread, same pictures as before, each with its own red dot. Amar opens AMAR Twilight directly (K2-1720P-03-mstr). */
+/* K2-0800P-04-mstr (owner, Nov 26 2026): Key2 Pal is back. The CSS that parked the chat (thread, typing bar, chat manager hidden; header replaced by "Amar") is removed. */
+/* K2-0800P-04-mstr (owner, Nov 26 2026): on the Key2 Pal screen the AMAR Twilight banner is replaced by three buttons - Amar, Aqua Girl, K2 -
+   evenly spread, same pictures as before, each with its own red dot. Amar opens AMAR Twilight directly (K2-0800P-04-mstr). */
 +'#k2PalTeamRow{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:10px 12px;background:#fff;border-bottom:1px solid #e3eaf6}'
-/* K2-1720P-03-mstr (owner): Amar, Aqua and K2 are round buttons; the picture fills the inner circle, the name sits under it */
+/* K2-0800P-04-mstr (owner): Amar, Aqua and K2 are round buttons; the picture fills the inner circle, the name sits under it */
 +'#k2PalTeamRow .k2pt-item{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;margin:0;border:0;background:none;color:#334155;font:700 13px/1.15 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:none;min-height:0;width:auto}'
 +'#k2PalTeamRow .k2pt-vis{position:relative;width:min(100%,96px);aspect-ratio:1/1;height:auto;border-radius:50%;border:1px solid #dce6f6;background:#f7faff;display:flex;align-items:center;justify-content:center;box-sizing:border-box;padding:6px}'
 +'#k2PalTeamRow .k2pt-item:active .k2pt-vis,#k2PalTeamRow .k2pt-item.k2pt-on .k2pt-vis{background:#e8f0fe;border-color:#9db8f2}'
@@ -59,7 +59,7 @@ var ITEMS=[
  {key:"pal",label:"Amar",src:function(){return AMAR_SRC},
   alert:function(){var v=function(id){var e=$(id);if(!e||e.classList.contains("hidden"))return false;var r=e.getBoundingClientRect();return r.width>0&&r.height>0};return v("challengeNavDot")||v("amarReflectionNavDot")},
   go:function(){var e=$("k2TrioPal");if(e)e.click()}},
- {key:"h2o",label:"Aqua Gal",src:function(){/* K2-1720P-03-mstr: the resting Aqua Girl (closed mouth, eyes open), not the after-water wink */var d=$("k2WaterDrop"),i=d&&(d.querySelector("img:not(.k2-grin)")||d.querySelector("img"));return i&&i.getAttribute("src")||""},
+ {key:"h2o",label:"Aqua Gal",src:function(){/* K2-0800P-04-mstr: the resting Aqua Girl (closed mouth, eyes open), not the after-water wink */var d=$("k2WaterDrop"),i=d&&(d.querySelector("img:not(.k2-grin)")||d.querySelector("img"));return i&&i.getAttribute("src")||""},
   alert:function(){var e=$("k2TrioAquaTile");return!!(e&&e.classList.contains("k2t-alert"))},
   go:function(){var d=$("k2WaterDrop");if(d)d.click()}},
  {key:"ask",label:"K2",src:function(){var i=document.querySelector("#k2TrioAsk img");return i&&i.getAttribute("src")||""},
@@ -89,12 +89,12 @@ function close(){var m=$("k2TeamMenu");if(m)m.classList.add("hidden");var b=$("k
 function button(){var nav=$("bottomNav");if(!nav)return null;var b=$("k2NavTeam");
  if(!b){b=document.createElement("button");b.type="button";b.id="k2NavTeam";b.setAttribute("aria-label","K2 Team");b.setAttribute("aria-haspopup","menu");b.setAttribute("aria-expanded","false");
   b.innerHTML='<span class="icon" aria-hidden="true"></span><span class="k2team-dot hidden" aria-hidden="true"></span>K2 Team';
-  /* K2-1720P-03-mstr (owner, Nov 26 2026): K2 Team opens the Key2 Pal home screen (the menu no longer pops up; where Aqua Girl, K2 and Amar go is still to be decided) */
+  /* K2-0800P-04-mstr (owner, Nov 26 2026): K2 Team opens the Key2 Pal home screen (the menu no longer pops up; where Aqua Girl, K2 and Amar go is still to be decided) */
   b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();close();var was=Array.prototype.slice.call(nav.querySelectorAll("button.active")).filter(function(x){return x!==b});try{openKey2PalPage(b)}catch(_e){try{openAskCoach()}catch(_x){}}palReturn(b,was)})}
  var home=nav.querySelector('button[data-page="homePage"]');
  if(home&&home.nextElementSibling!==b)home.insertAdjacentElement("afterend",b);
  return b}
-/* K2-1720P-03-mstr: when Key2 Pal closes, the bottom bar highlights the page you are on again (not K2 Team) */
+/* K2-0800P-04-mstr: when Key2 Pal closes, the bottom bar highlights the page you are on again (not K2 Team) */
 function palReturn(b,was){var m=$("askCoachModal");if(!m||typeof MutationObserver!=="function")return;var ob=new MutationObserver(function(){if(!m.classList.contains("hidden"))return;ob.disconnect();if(!b.classList.contains("active"))return;b.classList.remove("active");was.forEach(function(x){x.classList.add("active")})});ob.observe(m,{attributes:true,attributeFilter:["class"]})}
 /* Today capsule sits GAP px under the bottom edge of the compass (18 = 10 px lower than before) */
 var GAP=18;
@@ -110,8 +110,8 @@ function amarHead(){var h=document.querySelector("#askCoachModal .ask-coach-head
 function amarEmpty(){try{amarHead()}catch(_e){}var m=$("askCoachModal"),p=$("k2PalPinned");if(!m||!p)return;var e=$("k2AmarEmpty");if(!e){e=document.createElement("div");e.id="k2AmarEmpty";e.className="hidden";e.textContent="No notifications right now.";p.insertAdjacentElement("afterend",e)}
  var shown=!p.classList.contains("hidden")&&p.getBoundingClientRect().height>0;e.classList.toggle("hidden",shown)}
 
-/* K2-1720P-03-mstr: the Amar / Aqua Gal / K2 buttons on the Key2 Pal screen */
-/* K2-1720P-03-mstr (owner): Aqua opened from the Pal row returns to the Pal chat when its pop-up is closed (X or tap outside); its Settings button still goes to Settings */
+/* K2-0800P-04-mstr: the Amar / Aqua Gal / K2 buttons on the Key2 Pal screen */
+/* K2-0800P-04-mstr (owner): Aqua opened from the Pal row returns to the Pal chat when its pop-up is closed (X or tap outside); its Settings button still goes to Settings */
 /* K2 change (owner, Dec 1 2026): when Aqua Gal had a reminder and water is entered, closing her just closes - no going back to the K2 Team list (it was only a reminder) */
 function aquaBackToPal(hadAlert){if(typeof MutationObserver!=="function")return;var tries=0;(function wait(){var o=$("k2AquaBig");if(!o||!o.classList.contains("is-open")){if(++tries<20)setTimeout(wait,50);return}
  var cnt=function(){var c=$("k2AquaBigCount");return Number(c&&c.textContent)||0},cups0=cnt();
@@ -124,7 +124,7 @@ function palRow(){var m=$("askCoachModal"),pin=$("k2PalPinned");if(!m||!pin)retu
   ITEMS.forEach(function(it){var b=document.createElement("button");b.type="button";b.className="k2pt-item k2pt-"+it.key;b.setAttribute("aria-label",it.label);
    b.innerHTML='<span class="k2pt-vis"><img alt=""><span class="k2pt-dot"></span></span><span class="k2pt-label"></span>';b.querySelector(".k2pt-label").textContent=(it.key==="h2o"&&window.key2AquaName)?window.key2AquaName():it.label;
    b.addEventListener("click",function(e){e.preventDefault();e.stopPropagation();
-    /* K2-1720P-03-mstr (owner): Amar goes straight to the AMAR Twilight page; K2 opens the Key2 Guide (information page) */
+    /* K2-0800P-04-mstr (owner): Amar goes straight to the AMAR Twilight page; K2 opens the Key2 Guide (information page) */
     if(it.key==="pal"){try{window.key2PalOpenTwilight(e)}catch(_e){}return}
     try{closeAskCoach()}catch(_e){m.classList.add("hidden")}
     if(it.key==="ask"){setTimeout(function(){try{window.key2OpenAskPalChooser(null)}catch(_e){try{it.go()}catch(_x){}}},0);return}

@@ -8,11 +8,6 @@
       "status": "available"
     },
     {
-      "build": "K2-1720P-03-mstr",
-      "sequence": 202612031720,
-      "status": "available"
-    },
-    {
       "build": "K2-1733P-03-mstr",
       "sequence": 202612031733,
       "status": "available"
@@ -101,8 +96,13 @@
       "build": "K2-0725P-04-mstr",
       "sequence": 202612041925,
       "status": "available"
+    },
+    {
+      "build": "K2-0800P-04-mstr",
+      "sequence": 202612042000,
+      "status": "available"
     }
   ],
   "minimumRelease": "K2-1502P-03-mstr",
-  "previewRelease": "K2-0725P-04-mstr"
+  "previewRelease": "K2-0800P-04-mstr"
 }
