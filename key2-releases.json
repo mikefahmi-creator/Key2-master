@@ -106,8 +106,13 @@
       "build": "K2-1131A-05-mstr",
       "sequence": 202612051131,
       "status": "available"
+    },
+    {
+      "build": "K2-1137A-05-mstr",
+      "sequence": 202612051137,
+      "status": "available"
     }
   ],
   "minimumRelease": "K2-0922P-04-mstr",
-  "previewRelease": "K2-1131A-05-mstr"
+  "previewRelease": "K2-1137A-05-mstr"
 }
