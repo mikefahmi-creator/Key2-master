@@ -98,11 +98,11 @@
       "status": "available"
     },
     {
-      "build": "K2-0829P-04-mstr",
-      "sequence": 202612042029,
+      "build": "K2-0833P-04-mstr",
+      "sequence": 202612042033,
       "status": "available"
     }
   ],
   "minimumRelease": "K2-0816P-04-mstr",
-  "previewRelease": "K2-0829P-04-mstr"
+  "previewRelease": "K2-0833P-04-mstr"
 }
