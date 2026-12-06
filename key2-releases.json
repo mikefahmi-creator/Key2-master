@@ -221,8 +221,13 @@
       "build": "K2-1114P-05-mstr",
       "sequence": 202612051619,
       "status": "preview"
+    },
+    {
+      "build": "K2-1120P-05-mstr",
+      "sequence": 202612051620,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0922P-04-mstr",
-  "previewRelease": "K2-1114P-05-mstr"
+  "previewRelease": "K2-1120P-05-mstr"
 }
