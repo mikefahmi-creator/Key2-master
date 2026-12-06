@@ -1,0 +1,1 @@
+Compass hub artwork only: replaced the white K2 face emblem with the supplied all-white key/heart/2 logo. Blue circular hub face, rim, needle, position and sizing unchanged. No changes to calculations, stored data, navigation, or Worker.
