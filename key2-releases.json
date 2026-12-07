@@ -306,8 +306,13 @@
       "build": "K2-0836P-06-mstr",
       "sequence": 202612062036,
       "status": "preview"
+    },
+    {
+      "build": "K2-0852P-06-mstr",
+      "sequence": 202612062052,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0922P-04-mstr",
-  "previewRelease": "K2-0836P-06-mstr"
+  "previewRelease": "K2-0852P-06-mstr"
 }
