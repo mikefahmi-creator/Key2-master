@@ -331,8 +331,13 @@
       "build": "K2-0126A-07-mstr",
       "sequence": 202612070126,
       "status": "preview"
+    },
+    {
+      "build": "K2-0530A-07-mstr",
+      "sequence": 202612070530,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0922P-04-mstr",
-  "previewRelease": "K2-0126A-07-mstr"
+  "previewRelease": "K2-0530A-07-mstr"
 }
