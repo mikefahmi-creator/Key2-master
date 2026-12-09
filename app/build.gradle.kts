@@ -1,7 +1,7 @@
 plugins { id("com.android.application"); id("org.jetbrains.kotlin.android") }
 android {
     namespace = "com.key2app.key2"
-    compileSdk = 35
+    compileSdk = 36
     defaultConfig {
         applicationId = "com.key2app.key2"
         minSdk = 28
