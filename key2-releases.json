@@ -441,8 +441,13 @@
       "build": "K2-0259A-09-mstr",
       "sequence": 202612090259,
       "status": "preview"
+    },
+    {
+      "build": "K2-0225P-09-mstr",
+      "sequence": 202612091425,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0922P-04-mstr",
-  "previewRelease": "K2-0259A-09-mstr"
+  "previewRelease": "K2-0225P-09-mstr"
 }
