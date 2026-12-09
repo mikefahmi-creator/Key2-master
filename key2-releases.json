@@ -411,8 +411,13 @@
       "build": "K2-1022A-08-mstr",
       "sequence": 202612081022,
       "status": "preview"
+    },
+    {
+      "build": "K2-0403P-08-mstr",
+      "sequence": 202612081603,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0922P-04-mstr",
-  "previewRelease": "K2-1022A-08-mstr"
+  "previewRelease": "K2-0403P-08-mstr"
 }
