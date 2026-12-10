@@ -14,7 +14,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="Key2"
+        android:label="Key2 Test"
         android:theme="@style/Theme.Key2"
         android:usesCleartextTraffic="false">
         <activity android:name=".MainActivity" android:exported="true"
@@ -37,7 +37,7 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS" />
             </intent-filter>
         </activity-alias>
-        <provider android:name="androidx.core.content.FileProvider" android:authorities="com.key2app.key2.files"
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.files"
             android:exported="false" android:grantUriPermissions="true">
             <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
         </provider>

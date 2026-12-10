@@ -122,7 +122,7 @@ class MainActivity : AppCompatActivity() {
                 val intent = if (wantsImage && has(Manifest.permission.CAMERA)) {
                     val dir = File(cacheDir, "photos").apply { mkdirs() }
                     val f = File.createTempFile("k2_", ".jpg", dir)
-                    cameraUri = FileProvider.getUriForFile(this@MainActivity, "com.key2app.key2.files", f)
+                    cameraUri = FileProvider.getUriForFile(this@MainActivity, "$packageName.files", f)
                     val cam = Intent(MediaStore.ACTION_IMAGE_CAPTURE).putExtra(MediaStore.EXTRA_OUTPUT, cameraUri)
                         .addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION)
                     if (params.isCaptureEnabled) cam

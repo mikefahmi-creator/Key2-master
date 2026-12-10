@@ -3,7 +3,7 @@ android {
     namespace = "com.key2app.key2"
     compileSdk = 36
     defaultConfig {
-        applicationId = "com.key2app.key2"
+        applicationId = "com.key2app.key2.test"
         minSdk = 28
         targetSdk = 35
         versionCode = (System.getenv("K2_VERSION_CODE") ?: "1").toInt()
