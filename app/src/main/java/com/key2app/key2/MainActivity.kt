@@ -83,9 +83,16 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         web = WebView(this)
-        setContentView(web)
-        /* keep Key2 clear of the phone's status bar at the top and the navigation bar at the bottom (Android 15 draws apps under them) */
-        ViewCompat.setOnApplyWindowInsetsListener(web) { v, insets ->
+        /* Key2 sits inside a frame that is padded clear of the phone's status bar (top) and navigation bar (bottom).
+           Padding the web view itself does not work - the page still draws under the bars. */
+        val frame = android.widget.FrameLayout(this)
+        frame.setBackgroundColor(android.graphics.Color.parseColor("#E6EEFA"))
+        frame.addView(web, android.widget.FrameLayout.LayoutParams(-1, -1))
+        setContentView(frame)
+        androidx.core.view.WindowCompat.getInsetsController(window, frame).apply {
+            isAppearanceLightStatusBars = true; isAppearanceLightNavigationBars = true
+        }
+        ViewCompat.setOnApplyWindowInsetsListener(frame) { v, insets ->
             val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime())
             v.setPadding(b.left, b.top, b.right, b.bottom); WindowInsetsCompat.CONSUMED
         }
