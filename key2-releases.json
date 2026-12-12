@@ -596,8 +596,13 @@
       "build": "K2-0344P-12-mstr",
       "sequence": 202612121544,
       "status": "preview"
+    },
+    {
+      "build": "K2-0353P-12-mstr",
+      "sequence": 202612121553,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0736A-11-mstr",
-  "previewRelease": "K2-0344P-12-mstr"
+  "previewRelease": "K2-0353P-12-mstr"
 }
