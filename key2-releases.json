@@ -781,8 +781,13 @@
       "build": "K2-0240A-14-mstr",
       "sequence": 202612140240,
       "status": "preview"
+    },
+    {
+      "build": "K2-0819A-14-mstr",
+      "sequence": 202612140819,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0736A-11-mstr",
-  "previewRelease": "K2-0240A-14-mstr"
+  "previewRelease": "K2-0819A-14-mstr"
 }

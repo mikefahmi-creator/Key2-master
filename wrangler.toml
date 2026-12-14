@@ -9,3 +9,9 @@ keep_vars = true
 [assets]
 directory = "."
 binding = "ASSETS"
+
+# KEY2 WATCH (owner, Dec 14 2026): the same Key2 database the API uses, for the "unusual interest" heads-up.
+[[d1_databases]]
+binding = "KEY2_SUPPORT_DB"
+database_name = "key2-support"
+database_id = "90a017f4-2032-482a-815a-ec1ec50b44e0"
