@@ -1,0 +1,1 @@
+Compass picture only: replace the built-in default picture inside the Home Compass dial with the user-provided blue wave artwork, proportionally cropped. No changes to needle, hub, arc, user-uploaded photo overrides, Trend, PITPC, food entry or Worker.

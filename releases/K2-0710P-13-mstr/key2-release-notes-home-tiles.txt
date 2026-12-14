@@ -1,0 +1,1 @@
+Home UI only: extend the compass field tile bottom by 5 pixels, providing 5 pixels more room below the compass edges. The following Today’s Calories tile consequently moves down exactly 5 pixels in normal layout flow. No change to compass, Plan, Projection, calories, or calculations.
