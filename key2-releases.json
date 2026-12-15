@@ -996,8 +996,13 @@
       "build": "K2-0301P-15-mstr",
       "sequence": 202612151501,
       "status": "preview"
+    },
+    {
+      "build": "K2-0331P-15-mstr",
+      "sequence": 202612151531,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-1120A-15-mstr",
-  "previewRelease": "K2-0301P-15-mstr"
+  "previewRelease": "K2-0331P-15-mstr"
 }
