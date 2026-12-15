@@ -1,0 +1,4 @@
+Key2 High-Calorie Intake fix — paired Worker + master release
+Worker: category regex boundaries repaired, generic Food classification removed. Only alcohol, drinks, refined carbs, sweets and snacks can be returned. Ordinary meals and calorie-only fallbacks are excluded.
+Master: compact High-Calorie Intake row only on Meals; three-dot button opens the detail dialog; X, Escape or backdrop closes it. No general Food tile; only populated categories appear in details. No saved meals or calorie totals are modified.
+Deploy Worker ZIP source to the Key2 API Worker, and master ZIP to Cloudflare Pages. Both are required for complete behavior. Existing older releases retained in master for rollback.
