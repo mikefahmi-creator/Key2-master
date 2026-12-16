@@ -1,6 +1,6 @@
 {
-  "defaultRelease": "K2-1120A-15-mstr",
-  "latestRelease": "K2-1120A-15-mstr",
+  "defaultRelease": "K2-0658P-15-mstr",
+  "latestRelease": "K2-0658P-15-mstr",
   "releases": [
     {
       "build": "K2-1502P-03-mstr",
@@ -1031,8 +1031,13 @@
       "build": "K2-0623P-15-mstr",
       "sequence": 202612151823,
       "status": "preview"
+    },
+    {
+      "build": "K2-0658P-15-mstr",
+      "sequence": 202612151858,
+      "status": "available"
     }
   ],
-  "minimumRelease": "K2-1120A-15-mstr",
-  "previewRelease": "K2-0623P-15-mstr"
+  "minimumRelease": "K2-0658P-15-mstr",
+  "previewRelease": "K2-0658P-15-mstr"
 }
