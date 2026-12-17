@@ -71,8 +71,13 @@
       "build": "K2-0203A-16-mstr",
       "sequence": 202612160203,
       "status": "preview"
+    },
+    {
+      "build": "K2-0249P-17-mstr",
+      "sequence": 202612171449,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0658P-15-mstr",
-  "previewRelease": "K2-0203A-16-mstr"
+  "previewRelease": "K2-0249P-17-mstr"
 }
