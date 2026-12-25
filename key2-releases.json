@@ -91,8 +91,13 @@
       "build": "K2-1019A-23-mstr",
       "sequence": 202612231019,
       "status": "preview"
+    },
+    {
+      "build": "K2-0955P-24-mstr",
+      "sequence": 202612242155,
+      "status": "preview"
     }
   ],
   "minimumRelease": "K2-0658P-15-mstr",
-  "previewRelease": "K2-1019A-23-mstr"
+  "previewRelease": "K2-0955P-24-mstr"
 }
